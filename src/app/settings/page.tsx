@@ -18,26 +18,35 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Moon, Sun } from "lucide-react";
+import { useLanguage } from "@/components/language-provider";
 
 export default function SettingsPage() {
   const { setTheme, theme } = useTheme();
+  const { language, setLanguage, translations } = useLanguage();
+
+  const t = translations[language] || translations.en;
 
   return (
     <div className="space-y-6">
       <h1 className="font-headline text-2xl font-bold tracking-tight md:text-3xl">
-        Settings
+        {t.settings.title}
       </h1>
       <Card>
         <CardHeader>
-          <CardTitle>Appearance</CardTitle>
+          <CardTitle>{t.settings.appearance.title}</CardTitle>
           <CardDescription>
-            Customize the look and feel of the application.
+            {t.settings.appearance.description}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="flex items-center justify-between">
-            <Label htmlFor="language" className="text-muted-foreground">Language</Label>
-            <Select defaultValue="en" disabled>
+            <Label htmlFor="language" className="text-muted-foreground">
+              {t.settings.language.label}
+            </Label>
+            <Select
+              value={language}
+              onValueChange={(value) => setLanguage(value as 'en' | 'es' | 'fr' | 'hi' | 'mr')}
+            >
               <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="Language" />
               </SelectTrigger>
@@ -51,7 +60,7 @@ export default function SettingsPage() {
             </Select>
           </div>
           <div className="flex items-center justify-between">
-            <Label htmlFor="theme">Dark Mode</Label>
+            <Label htmlFor="theme">{t.settings.darkMode.label}</Label>
             <Button
               variant="outline"
               size="icon"

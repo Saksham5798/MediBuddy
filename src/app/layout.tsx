@@ -4,6 +4,7 @@ import { AppLayout } from "@/components/app-layout";
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
 import "./globals.css";
+import { LanguageProvider } from "@/components/language-provider";
 
 export const metadata: Metadata = {
   title: "MediBuddy",
@@ -33,8 +34,10 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <AppLayout>{children}</AppLayout>
-          <Toaster />
+          <LanguageProvider>
+            <AppLayout>{children}</AppLayout>
+            <Toaster />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>
