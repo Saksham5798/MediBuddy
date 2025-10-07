@@ -140,7 +140,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           <div className="flex-1 flex justify-center items-center">
             <Link href="/" className="flex items-center gap-2">
               <h2 className="text-xl font-bold tracking-tight font-headline">
-                PillPal
+                MediBuddy
               </h2>
             </Link>
           </div>

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PillPal",
+  title: "MediBuddy",
   description:
     "Your personal assistant for medication management. Track your intake, get smart reminders, and stay on top of your health.",
 };
