@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 const plans = [
   {
     name: "Free Plan",
-    price: "₹0",
+    price: "0",
     period: "",
     description: "For basic medication management.",
     features: [
@@ -25,7 +25,7 @@ const plans = [
   },
   {
     name: "Plus Plan",
-    price: "₹499",
+    price: "499",
     period: "/month",
     description: "For comprehensive personal management.",
     features: [
@@ -38,7 +38,7 @@ const plans = [
   },
   {
     name: "Family Plan",
-    price: "₹899",
+    price: "899",
     period: "/month",
     description: "For managing your whole family's health.",
     features: [
