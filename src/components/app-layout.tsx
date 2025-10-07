@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { BrainCircuit, LayoutDashboard, Pill, Settings } from "lucide-react";
+import { LayoutDashboard, Pill, Settings } from "lucide-react";
 
 import {
   SidebarProvider,
@@ -18,7 +18,6 @@ import {
   SidebarFooter,
 } from "@/components/ui/sidebar";
 import { UserNav } from "@/components/user-nav";
-import { Button } from "@/components/ui/button";
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -45,18 +44,6 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 <Link href="/">
                   <LayoutDashboard />
                   <span>Dashboard</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === "/smart-schedule"}
-                tooltip="Smart Schedule"
-              >
-                <Link href="/smart-schedule">
-                  <BrainCircuit />
-                  <span>Smart Schedule</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
