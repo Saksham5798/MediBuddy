@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { CheckCircle2, Circle, Pill } from "lucide-react";
+import { CheckCircle2, Circle, Pill, XCircle } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { medications, medicationLogs } from "@/lib/data";
-import type { ScheduleItem } from "@/lib/types";
+import type { ScheduleItem, ScheduleStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export function MedicationSchedule() {
@@ -22,19 +22,21 @@ export function MedicationSchedule() {
     const today = new Date().toDateString();
     const initialSchedule = medications.map((med) => ({
       ...med,
-      taken: medicationLogs.some(
+      status: (medicationLogs.some(
         (log) =>
           log.medicationId === med.id &&
           new Date(log.timestamp).toDateString() === today
-      ),
+      )
+        ? "taken"
+        : "pending") as ScheduleStatus,
     })).sort((a, b) => a.time.localeCompare(b.time));
     setSchedule(initialSchedule);
   }, []);
 
-  const handleLogIntake = (id: string) => {
+  const handleUpdateStatus = (id: string, status: ScheduleStatus) => {
     setSchedule((currentSchedule) =>
       currentSchedule.map((med) =>
-        med.id === id ? { ...med, taken: true } : med
+        med.id === id ? { ...med, status } : med
       )
     );
     // In a real app, you'd also post this to a server
@@ -45,7 +47,7 @@ export function MedicationSchedule() {
       <CardHeader>
         <CardTitle>Today's Schedule</CardTitle>
         <CardDescription>
-          Log your medications for today. Click the button to mark as taken.
+          Log your medications for today. Click the button to mark as taken or skipped.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -56,7 +58,7 @@ export function MedicationSchedule() {
                 key={med.id}
                 className={cn(
                   "flex items-center justify-between rounded-lg border p-4 transition-colors",
-                  med.taken && "bg-secondary"
+                  med.status !== "pending" && "bg-secondary"
                 )}
               >
                 <div className="flex items-center gap-4">
@@ -65,7 +67,7 @@ export function MedicationSchedule() {
                     <p
                       className={cn(
                         "font-semibold",
-                        med.taken && "text-muted-foreground line-through"
+                        med.status !== "pending" && "text-muted-foreground line-through"
                       )}
                     >
                       {med.name}
@@ -75,25 +77,50 @@ export function MedicationSchedule() {
                     </p>
                   </div>
                 </div>
-                <Button
-                  variant={med.taken ? "ghost" : "outline"}
-                  size="sm"
-                  onClick={() => handleLogIntake(med.id)}
-                  disabled={med.taken}
-                  aria-label={med.taken ? `Logged ${med.name}` : `Log ${med.name} as taken`}
-                >
-                  {med.taken ? (
+                <div className="flex items-center gap-2">
+                  {med.status === "pending" ? (
                     <>
-                      <CheckCircle2 className="mr-2 h-4 w-4" />
-                      Taken
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleUpdateStatus(med.id, "taken")}
+                        aria-label={`Log ${med.name} as taken`}
+                      >
+                        <CheckCircle2 className="mr-2 h-4 w-4" />
+                        Take
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleUpdateStatus(med.id, "skipped")}
+                        aria-label={`Log ${med.name} as skipped`}
+                      >
+                        <XCircle className="mr-2 h-4 w-4" />
+                        Skip
+                      </Button>
                     </>
+                  ) : med.status === "taken" ? (
+                     <Button
+                        variant="ghost"
+                        size="sm"
+                        disabled
+                        aria-label={`Logged ${med.name} as taken`}
+                      >
+                        <CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />
+                        Taken
+                      </Button>
                   ) : (
-                    <>
-                      <Circle className="mr-2 h-4 w-4" />
-                      Log
-                    </>
+                     <Button
+                        variant="ghost"
+                        size="sm"
+                        disabled
+                        aria-label={`Logged ${med.name} as skipped`}
+                      >
+                        <XCircle className="mr-2 h-4 w-4 text-red-500" />
+                        Skipped
+                      </Button>
                   )}
-                </Button>
+                </div>
               </div>
             ))
           ) : (

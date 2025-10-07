@@ -15,6 +15,8 @@ export type AdherenceData = {
   adherence: number;
 };
 
+export type ScheduleStatus = "pending" | "taken" | "skipped";
+
 export type ScheduleItem = Medication & {
-  taken: boolean;
+  status: ScheduleStatus;
 };
