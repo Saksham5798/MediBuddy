@@ -26,7 +26,7 @@ const plans = [
   {
     name: "Plus Plan",
     price: "499",
-    period: "/month",
+    period: "/month (INR)",
     description: "For comprehensive personal management.",
     features: [
       "Manage unlimited medications",
@@ -39,7 +39,7 @@ const plans = [
   {
     name: "Family Plan",
     price: "899",
-    period: "/month",
+    period: "/month (INR)",
     description: "For managing your whole family's health.",
     features: [
       "All 'Plus' features",
@@ -75,7 +75,6 @@ export default function SubscriptionPage() {
               <CardTitle>{plan.name}</CardTitle>
               <div className="flex items-baseline">
                 <span className="text-4xl font-bold">
-                  {plan.price !== "0" && "₹"}
                   {plan.price}
                 </span>
                 {plan.period && (
