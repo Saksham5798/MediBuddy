@@ -6,6 +6,8 @@ export type Medication = {
   frequency: string;
   quantity: number;
   refillReminder: number;
+  days?: string[]; // For weekly frequency
+  day?: number; // For monthly frequency
 };
 
 export type MedicationLog = {
