@@ -24,6 +24,7 @@ import { useToast } from "@/hooks/use-toast";
 import type { Medication } from "@/lib/types";
 import type { ReactNode } from "react";
 import { useState } from "react";
+import { useMedicationStore } from "@/lib/store";
 
 const daysOfWeek = [
   "Sunday",
@@ -37,14 +38,14 @@ const daysOfWeek = [
 
 export function AddMedicationDialog({
   children,
-  onAddMedication,
 }: {
   children: ReactNode;
-  onAddMedication?: (newMed: Omit<Medication, "id">) => void;
 }) {
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [frequency, setFrequency] = useState("daily");
+  const { addMedication } = useMedicationStore();
+
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -68,8 +69,8 @@ export function AddMedicationDialog({
       frequencyDetails = { day: parseInt(dayOfMonth, 10) };
     }
 
-    if (onAddMedication) {
-      onAddMedication({
+    if (addMedication) {
+      addMedication({
         name,
         dosage,
         time,
@@ -200,7 +201,7 @@ export function AddMedicationDialog({
                   id="refillReminder"
                   name="refillReminder"
                   type="number"
-placeholder="7"
+                  placeholder="7"
                   required
                 />
               </div>

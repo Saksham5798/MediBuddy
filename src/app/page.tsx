@@ -49,7 +49,7 @@ export default function DashboardPage() {
           Dashboard
         </h1>
         <div className="flex items-center gap-2">
-          <AddMedicationDialog onAddMedication={addMedication}>
+          <AddMedicationDialog>
             <Button>
               <CalendarPlus className="mr-2 h-4 w-4" />
               Add Medication
