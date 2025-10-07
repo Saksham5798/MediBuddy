@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { CheckCircle2, Circle, Pill, XCircle } from "lucide-react";
+import { CheckCircle2, Pill, XCircle } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -10,38 +9,16 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { medications, medicationLogs } from "@/lib/data";
 import type { ScheduleItem, ScheduleStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-export function MedicationSchedule() {
-  const [schedule, setSchedule] = useState<ScheduleItem[]>([]);
-
-  useEffect(() => {
-    // Simulate fetching and merging data
-    const today = new Date().toDateString();
-    const initialSchedule = medications.map((med) => {
-      const log = medicationLogs.find(
-        (log) =>
-          log.medicationId === med.id &&
-          new Date(log.timestamp).toDateString() === today
-      );
-      return {
-        ...med,
-        status: (log ? log.status : "pending") as ScheduleStatus,
-      };
-    }).sort((a, b) => a.time.localeCompare(b.time));
-    setSchedule(initialSchedule);
-  }, []);
-
-  const handleUpdateStatus = (id: string, status: ScheduleStatus) => {
-    setSchedule((currentSchedule) =>
-      currentSchedule.map((med) =>
-        med.id === id ? { ...med, status } : med
-      )
-    );
-    // In a real app, you'd also post this to a server
-  };
+export function MedicationSchedule({
+  schedule,
+  onUpdateStatus,
+}: {
+  schedule: ScheduleItem[];
+  onUpdateStatus: (id: string, status: ScheduleStatus) => void;
+}) {
 
   return (
     <Card>
@@ -84,7 +61,7 @@ export function MedicationSchedule() {
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => handleUpdateStatus(med.id, "taken")}
+                        onClick={() => onUpdateStatus(med.id, "taken")}
                         aria-label={`Log ${med.name} as taken`}
                       >
                         <CheckCircle2 className="mr-2 h-4 w-4" />
@@ -93,7 +70,7 @@ export function MedicationSchedule() {
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => handleUpdateStatus(med.id, "skipped")}
+                        onClick={() => onUpdateStatus(med.id, "skipped")}
                         aria-label={`Log ${med.name} as skipped`}
                       >
                         <XCircle className="mr-2 h-4 w-4" />
