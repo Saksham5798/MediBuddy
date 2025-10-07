@@ -10,6 +10,7 @@ import {
   BarChart,
   Settings,
   User,
+  CreditCard,
 } from "lucide-react";
 
 import {
@@ -97,6 +98,18 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 <Link href="/profile">
                   <User />
                   <span>Profile</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === "/subscription"}
+                tooltip="Subscription"
+              >
+                <Link href="/subscription">
+                  <CreditCard />
+                  <span>Subscription</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>

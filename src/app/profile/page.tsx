@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { Badge } from "@/components/ui/badge";
 
 export default function ProfilePage() {
   const { toast } = useToast();
@@ -38,17 +40,27 @@ export default function ProfilePage() {
       </h1>
       <Card>
         <CardHeader>
-          <CardTitle>Personal Information</CardTitle>
-          <CardDescription>
-            Update your personal details and health information here.
-          </CardDescription>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <CardTitle>Personal Information</CardTitle>
+              <CardDescription>
+                Update your personal details and health information here.
+              </CardDescription>
+            </div>
+             <Button asChild variant="outline">
+                <Link href="/subscription">Manage Subscription</Link>
+             </Button>
+          </div>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="flex items-center space-x-4">
             <Avatar className="h-20 w-20">
               <AvatarFallback>U</AvatarFallback>
             </Avatar>
-            <Button variant="outline">Change Photo</Button>
+            <div className="flex flex-col gap-2">
+                <Button variant="outline">Change Photo</Button>
+                 <Badge>Free Plan</Badge>
+            </div>
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div className="space-y-2">
