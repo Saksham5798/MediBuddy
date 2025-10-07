@@ -74,7 +74,10 @@ export default function SubscriptionPage() {
             <CardHeader>
               <CardTitle>{plan.name}</CardTitle>
               <div className="flex items-baseline">
-                <span className="text-4xl font-bold">{plan.price}</span>
+                <span className="text-4xl font-bold">
+                  {plan.price !== "0" && "₹"}
+                  {plan.price}
+                </span>
                 {plan.period && (
                   <span className="text-muted-foreground">{plan.period}</span>
                 )}
