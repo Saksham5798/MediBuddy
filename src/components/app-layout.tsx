@@ -32,10 +32,11 @@ export function AppLayout({ children }: { children: ReactNode }) {
     <SidebarProvider>
       <Sidebar collapsible="icon">
         <SidebarHeader className="p-4">
-          <div className="flex items-center gap-2">
-            <SidebarTrigger />
-            <Pill className="w-8 h-8 text-primary" />
-          </div>
+          <SidebarTrigger>
+            <div className="flex items-center gap-2">
+              <Pill className="w-8 h-8 text-primary" />
+            </div>
+          </SidebarTrigger>
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>

@@ -262,23 +262,26 @@ Sidebar.displayName = "Sidebar"
 const SidebarTrigger = React.forwardRef<
   React.ElementRef<typeof Button>,
   React.ComponentProps<typeof Button>
->(({ className, onClick, ...props }, ref) => {
+>(({ className, children, ...props }, ref) => {
   const { isMobile, toggleSidebar } = useSidebar()
+  const hasChildren = React.Children.count(children) > 0;
 
   return (
     <Button
       ref={ref}
       data-sidebar="trigger"
       variant="ghost"
-      size="icon"
-      className={cn("h-7 w-7", isMobile ? 'flex' : 'hidden md:flex', className)}
-      onClick={(event) => {
-        onClick?.(event)
-        toggleSidebar()
-      }}
+      size={hasChildren ? "default" : "icon"}
+      className={cn(
+        "h-7 w-7", 
+        isMobile ? 'flex' : 'hidden md:flex',
+        hasChildren && 'w-auto justify-start h-auto',
+        className
+      )}
+      onClick={toggleSidebar}
       {...props}
     >
-      <PanelLeft />
+      {children ?? <PanelLeft />}
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   )
