@@ -34,7 +34,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
         <SidebarHeader className="p-4">
           <SidebarTrigger>
             <div className="flex items-center gap-2">
-              <Pill className="w-8 h-8 text-primary" />
+              <Pill className="w-10 h-10 text-primary" />
             </div>
           </SidebarTrigger>
         </SidebarHeader>
