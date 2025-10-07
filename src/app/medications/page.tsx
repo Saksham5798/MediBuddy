@@ -1,3 +1,4 @@
+import { MedicationList } from "@/components/medications/medication-list";
 import {
   Card,
   CardContent,
@@ -20,7 +21,7 @@ export default function MedicationsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <p>Medication list will be displayed here.</p>
+          <MedicationList />
         </CardContent>
       </Card>
     </div>

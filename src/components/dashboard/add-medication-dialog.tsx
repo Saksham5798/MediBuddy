@@ -13,31 +13,42 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import type { Medication } from "@/lib/types";
 import type { ReactNode } from "react";
+import { useState } from "react";
 
-export function AddMedicationDialog({ children }: { children: ReactNode }) {
+export function AddMedicationDialog({
+  children,
+  onAddMedication,
+}: {
+  children: ReactNode;
+  onAddMedication?: (newMed: Omit<Medication, "id">) => void;
+}) {
   const { toast } = useToast();
+  const [open, setOpen] = useState(false);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    const name = formData.get("name");
-    const dosage = formData.get("dosage");
-    const time = formData.get("time");
+    const name = formData.get("name") as string;
+    const dosage = formData.get("dosage") as string;
+    const time = formData.get("time") as string;
+
+    if (onAddMedication) {
+      onAddMedication({ name, dosage, time });
+    }
     
-    // In a real app, this would update state and call an API.
-    // For now, we just show a success toast.
     toast({
       title: "Medication Added",
       description: `${name} (${dosage}) scheduled for ${time}.`,
     });
 
-    // Here you would typically close the dialog, which requires managing open state
-    // For simplicity, we'll let the user close it manually.
+    setOpen(false);
+    event.currentTarget.reset();
   };
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <form onSubmit={handleSubmit}>
