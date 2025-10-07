@@ -6,12 +6,14 @@ import { MedicationSchedule } from "@/components/dashboard/medication-schedule";
 import { ProgressChart } from "@/components/dashboard/progress-chart";
 import { UpcomingReminders } from "@/components/dashboard/upcoming-reminders";
 import { Button } from "@/components/ui/button";
-import { medicationLogs, medications } from "@/lib/data";
+import { medicationLogs } from "@/lib/data";
+import { useMedicationStore } from "@/lib/store";
 import { ScheduleItem, ScheduleStatus } from "@/lib/types";
 import { CalendarPlus } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function DashboardPage() {
+  const { medications, addMedication } = useMedicationStore();
   const [schedule, setSchedule] = useState<ScheduleItem[]>([]);
 
   useEffect(() => {
@@ -31,7 +33,7 @@ export default function DashboardPage() {
       })
       .sort((a, b) => a.time.localeCompare(b.time));
     setSchedule(initialSchedule);
-  }, []);
+  }, [medications]);
 
   const handleUpdateStatus = (id: string, status: ScheduleStatus) => {
     setSchedule((currentSchedule) =>
@@ -47,7 +49,7 @@ export default function DashboardPage() {
           Dashboard
         </h1>
         <div className="flex items-center gap-2">
-          <AddMedicationDialog>
+          <AddMedicationDialog onAddMedication={addMedication}>
             <Button>
               <CalendarPlus className="mr-2 h-4 w-4" />
               Add Medication

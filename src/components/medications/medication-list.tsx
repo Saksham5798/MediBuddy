@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { Pill, Trash2, BellRing, AlertTriangle } from "lucide-react";
+import { useMedicationStore } from "@/lib/store";
 
 import { AddMedicationDialog } from "@/components/dashboard/add-medication-dialog";
 import { Button } from "@/components/ui/button";
@@ -23,22 +23,14 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-
-import { medications as initialMedications } from "@/lib/data";
-import type { Medication } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 
 export function MedicationList() {
-  const [medications, setMedications] = useState<Medication[]>(initialMedications);
+  const { medications, addMedication, deleteMedication } = useMedicationStore();
   const { toast } = useToast();
 
-  const handleAddMedication = (newMed: Omit<Medication, "id">) => {
-    const newMedicationWithId = { ...newMed, id: Date.now().toString() };
-    setMedications((prev) => [...prev, newMedicationWithId].sort((a,b) => a.name.localeCompare(b.name)));
-  };
-
   const handleDeleteMedication = (id: string) => {
-    setMedications((prev) => prev.filter((med) => med.id !== id));
+    deleteMedication(id);
     toast({
       title: "Medication Removed",
       description: "The medication has been deleted from your list.",
@@ -48,7 +40,7 @@ export function MedicationList() {
   return (
     <div className="space-y-4">
       <div className="flex justify-end">
-        <AddMedicationDialog onAddMedication={handleAddMedication}>
+        <AddMedicationDialog onAddMedication={addMedication}>
           <Button>Add Medication</Button>
         </AddMedicationDialog>
       </div>

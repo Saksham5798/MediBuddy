@@ -1,4 +1,5 @@
 import { Bell, Pill } from "lucide-react";
+import { useMedicationStore } from "@/lib/store";
 
 import {
   Card,
@@ -6,9 +7,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { medications } from "@/lib/data";
+
 
 export function UpcomingReminders() {
+  const { medications } = useMedicationStore();
   // In a real app, this would be filtered and sorted based on the current time
   const upcoming = medications.slice(0, 3);
 

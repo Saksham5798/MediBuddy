@@ -9,10 +9,10 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Calendar } from "@/components/ui/calendar";
-import { medicationLogs, medications } from "@/lib/data";
+import { medicationLogs } from "@/lib/data";
+import { useMedicationStore } from "@/lib/store";
 import type { Medication, MedicationLog } from "@/lib/types";
 import { CheckCircle2, XCircle, Circle } from "lucide-react";
-import { cn } from "@/lib/utils";
 import {
   Table,
   TableBody,
@@ -29,6 +29,7 @@ type DayLog = {
 };
 
 export default function CalendarPage() {
+  const { medications } = useMedicationStore();
   const [date, setDate] = useState<Date | undefined>(new Date());
 
   const daysWithSkips = useMemo(() => {
@@ -58,7 +59,7 @@ export default function CalendarPage() {
         status: logForMed ? logForMed.status : "pending",
       };
     });
-  }, [date]);
+  }, [date, medications]);
 
   return (
     <div className="space-y-6">

@@ -14,7 +14,8 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart";
-import { medicationLogs, medications } from "@/lib/data";
+import { medicationLogs } from "@/lib/data";
+import { useMedicationStore } from "@/lib/store";
 import { useMemo } from "react";
 
 const chartConfig = {
@@ -33,6 +34,7 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 export function DailyAdherenceChart() {
+  const { medications } = useMedicationStore();
   const chartData = useMemo(() => {
     const today = new Date().toDateString();
     const dailyMeds = medications.filter(med => med.frequency === 'daily');
@@ -60,7 +62,7 @@ export function DailyAdherenceChart() {
       { status: "skipped", count: skipped, fill: "var(--color-skipped)" },
       { status: "pending", count: pending, fill: "var(--color-pending)" },
     ].filter(d => d.count > 0);
-  }, []);
+  }, [medications]);
 
   return (
     <Card>

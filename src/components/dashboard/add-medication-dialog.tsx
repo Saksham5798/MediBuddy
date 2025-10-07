@@ -59,7 +59,7 @@ export function AddMedicationDialog({
       10
     );
 
-    let frequencyDetails = {};
+    let frequencyDetails: Partial<Medication> = {};
     if (selectedFrequency === "weekly") {
       const selectedDays = daysOfWeek.filter((day) => formData.has(day));
       frequencyDetails = { days: selectedDays };
