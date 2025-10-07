@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Pill, Trash2, BellRing, PackageWarning } from "lucide-react";
+import { Pill, Trash2, BellRing, AlertTriangle } from "lucide-react";
 
 import { AddMedicationDialog } from "@/components/dashboard/add-medication-dialog";
 import { Button } from "@/components/ui/button";
@@ -78,7 +78,7 @@ export function MedicationList() {
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Button variant="ghost" size="icon" className="cursor-default">
-                           <PackageWarning className="h-5 w-5 text-yellow-500" />
+                           <AlertTriangle className="h-5 w-5 text-yellow-500" />
                         </Button>
                       </TooltipTrigger>
                       <TooltipContent>
