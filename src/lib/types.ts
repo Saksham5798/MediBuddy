@@ -11,8 +11,10 @@ export type Medication = {
 };
 
 export type MedicationLog = {
+  logId: string;
   medicationId: string;
-  timestamp: Date;
+  timestamp: string; // ISO 8601 string
+  status: "taken" | "skipped";
 };
 
 export type AdherenceData = {

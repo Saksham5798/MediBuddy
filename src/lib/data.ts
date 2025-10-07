@@ -1,4 +1,4 @@
-import type { Medication, AdherenceData } from "./types";
+import type { Medication, AdherenceData, MedicationLog } from "./types";
 
 export const medications: Medication[] = [
   { id: "1", name: "Lisinopril", dosage: "10mg", time: "08:00", frequency: "daily", quantity: 30, refillReminder: 7 },
@@ -8,10 +8,23 @@ export const medications: Medication[] = [
   { id: "5", name: "Amoxicillin", dosage: "250mg", time: "21:30", frequency: "twice_daily", quantity: 20, refillReminder: 5 },
 ];
 
-// Some logs to simulate that some medications have been taken
-export const medicationLogs = [
-  { medicationId: "1", timestamp: new Date() },
-  { medicationId: "2", timestamp: new Date() },
+const today = new Date();
+const yesterday = new Date();
+yesterday.setDate(today.getDate() - 1);
+const twoDaysAgo = new Date();
+twoDaysAgo.setDate(today.getDate() - 2);
+
+// Some logs to simulate that some medications have been taken or skipped
+export const medicationLogs: MedicationLog[] = [
+  { logId: "log1", medicationId: "1", timestamp: today.toISOString(), status: 'taken' },
+  { logId: "log2", medicationId: "2", timestamp: today.toISOString(), status: 'taken' },
+  { logId: "log3", medicationId: "1", timestamp: yesterday.toISOString(), status: 'taken' },
+  { logId: "log4", medicationId: "2", timestamp: yesterday.toISOString(), status: 'skipped' },
+  { logId: "log5", medicationId: "3", timestamp: yesterday.toISOString(), status: 'taken' },
+  { logId: "log6", medicationId: "1", timestamp: twoDaysAgo.toISOString(), status: 'taken' },
+  { logId: "log7", medicationId: "2", timestamp: twoDaysAgo.toISOString(), status: 'taken' },
+  { logId: "log8", medicationId: "3", timestamp: twoDaysAgo.toISOString(), status: 'taken' },
+
 ];
 
 export const adherenceHistory: AdherenceData[] = [

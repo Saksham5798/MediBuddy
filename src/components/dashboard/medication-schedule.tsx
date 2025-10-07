@@ -20,16 +20,17 @@ export function MedicationSchedule() {
   useEffect(() => {
     // Simulate fetching and merging data
     const today = new Date().toDateString();
-    const initialSchedule = medications.map((med) => ({
-      ...med,
-      status: (medicationLogs.some(
+    const initialSchedule = medications.map((med) => {
+      const log = medicationLogs.find(
         (log) =>
           log.medicationId === med.id &&
           new Date(log.timestamp).toDateString() === today
-      )
-        ? "taken"
-        : "pending") as ScheduleStatus,
-    })).sort((a, b) => a.time.localeCompare(b.time));
+      );
+      return {
+        ...med,
+        status: (log ? log.status : "pending") as ScheduleStatus,
+      };
+    }).sort((a, b) => a.time.localeCompare(b.time));
     setSchedule(initialSchedule);
   }, []);
 
