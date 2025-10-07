@@ -3,6 +3,9 @@ export type Medication = {
   name: string;
   dosage: string;
   time: string; // "HH:mm" format
+  frequency: string;
+  quantity: number;
+  refillReminder: number;
 };
 
 export type MedicationLog = {

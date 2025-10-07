@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Pill, Trash2 } from "lucide-react";
+import { Pill, Trash2, BellRing, PackageWarning } from "lucide-react";
 
 import { AddMedicationDialog } from "@/components/dashboard/add-medication-dialog";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,13 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+
 
 import { medications as initialMedications } from "@/lib/data";
 import type { Medication } from "@/lib/types";
@@ -27,7 +34,7 @@ export function MedicationList() {
 
   const handleAddMedication = (newMed: Omit<Medication, "id">) => {
     const newMedicationWithId = { ...newMed, id: Date.now().toString() };
-    setMedications((prev) => [...prev, newMedicationWithId]);
+    setMedications((prev) => [...prev, newMedicationWithId].sort((a,b) => a.name.localeCompare(b.name)));
   };
 
   const handleDeleteMedication = (id: string) => {
@@ -57,38 +64,70 @@ export function MedicationList() {
                 <div>
                   <p className="font-semibold">{med.name}</p>
                   <p className="text-sm text-muted-foreground">
-                    {med.dosage} - {med.time}
+                    {med.dosage} - Scheduled at {med.time}
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    Inventory: {med.quantity} pills
                   </p>
                 </div>
               </div>
 
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={`Delete ${med.name}`}
-                  >
-                    <Trash2 className="h-4 w-4 text-destructive" />
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      This action cannot be undone. This will permanently delete the medication from your list.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction
-                      onClick={() => handleDeleteMedication(med.id)}
+              <div className="flex items-center gap-2">
+                {med.quantity <= med.refillReminder && (
+                   <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button variant="ghost" size="icon" className="cursor-default">
+                           <PackageWarning className="h-5 w-5 text-yellow-500" />
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>Low on pills. Time to refill!</p>
+                      </TooltipContent>
+                    </Tooltip>
+                   </TooltipProvider>
+                )}
+                 <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button variant="ghost" size="icon" className="cursor-default">
+                           <BellRing className="h-5 w-5 text-gray-400" />
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>Refill reminder set for {med.refillReminder} pills</p>
+                      </TooltipContent>
+                    </Tooltip>
+                   </TooltipProvider>
+
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`Delete ${med.name}`}
                     >
-                      Delete
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        This action cannot be undone. This will permanently delete the medication from your list.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={() => handleDeleteMedication(med.id)}
+                      >
+                        Delete
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </div>
             </div>
           ))
         ) : (
