@@ -36,8 +36,8 @@ export default function SettingsPage() {
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="flex items-center justify-between">
-            <Label htmlFor="language">Language</Label>
-            <Select defaultValue="en">
+            <Label htmlFor="language" className="text-muted-foreground">Language</Label>
+            <Select defaultValue="en" disabled>
               <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="Language" />
               </SelectTrigger>
