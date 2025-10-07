@@ -8,7 +8,6 @@ import {
   Pill,
   Calendar,
   BarChart,
-  Bot,
   Settings,
   User,
 } from "lucide-react";
@@ -86,18 +85,6 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 <Link href="/reports">
                   <BarChart />
                   <span>Reports</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === "/ai-assistant"}
-                tooltip="AI Assistant"
-              >
-                <Link href="/ai-assistant">
-                  <Bot />
-                  <span>AI Assistant</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
