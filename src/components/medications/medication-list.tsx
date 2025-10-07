@@ -26,7 +26,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 
 export function MedicationList() {
-  const { medications, addMedication, deleteMedication } = useMedicationStore();
+  const { medications, deleteMedication } = useMedicationStore();
   const { toast } = useToast();
 
   const handleDeleteMedication = (id: string) => {
@@ -40,7 +40,7 @@ export function MedicationList() {
   return (
     <div className="space-y-4">
       <div className="flex justify-end">
-        <AddMedicationDialog onAddMedication={addMedication}>
+        <AddMedicationDialog>
           <Button>Add Medication</Button>
         </AddMedicationDialog>
       </div>
