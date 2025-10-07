@@ -45,6 +45,8 @@ export default function SettingsPage() {
                 <SelectItem value="en">English</SelectItem>
                 <SelectItem value="es">Español</SelectItem>
                 <SelectItem value="fr">Français</SelectItem>
+                <SelectItem value="hi">हिन्दी</SelectItem>
+                <SelectItem value="mr">मराठी</SelectItem>
               </SelectContent>
             </Select>
           </div>
