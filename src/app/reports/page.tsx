@@ -5,7 +5,6 @@ import { DailyAdherenceChart } from "@/components/reports/daily-adherence-chart"
 import { AddPrescriptionDialog } from "@/components/reports/add-prescription-dialog";
 import { Button } from "@/components/ui/button";
 import { FilePlus2 } from "lucide-react";
-import { PrescriptionList } from "@/components/reports/prescription-list";
 
 export default function ReportsPage() {
   return (
@@ -28,9 +27,6 @@ export default function ReportsPage() {
         <div className="lg:col-span-2">
           <DailyAdherenceChart />
         </div>
-      </div>
-      <div>
-        <PrescriptionList />
       </div>
     </div>
   );
